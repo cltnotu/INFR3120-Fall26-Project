@@ -1,0 +1,154 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f7fa;
+    color: #253044;
+    margin: 0;
+}
+
+h1, h2 {
+    color: #174f90;
+    font-weight: bold;
+}
+
+.navbar {
+    background-color: #174f90;
+}
+
+.navbar-brand, .navbar .nav-link {
+    color: white;
+}
+
+/* Custom UC Team Logo - Blue and Gold */
+.team-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;   
+    height: 55px;  
+    background: linear-gradient(135deg, #174f90, #0a2a54); 
+    border: 2px solid #f1c40f; 
+    color: white;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 26px; 
+    border-radius: 14px; 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25); 
+    margin-right: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.team-logo .letter-u {
+    transform: translateX(4px);
+    z-index: 1;
+    color: #ffffff; 
+}
+
+.team-logo .letter-c {
+    transform: translateX(-4px);
+    color: #f1c40f; 
+    z-index: 2;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.navbar-brand:hover .team-logo {
+    transform: scale(1.08) rotate(-3deg);
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.5); 
+}
+
+.navbar-brand span.ms-2 {
+    font-size: 1.4rem;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero p {
+    margin: 15px auto 25px;
+}
+
+.page-section {
+    padding: 25px 0 50px;
+}
+
+.reservations-box, .survey-box {
+    background-color: white;
+    border: 1px solid #e0e5eb;
+    border-radius: 16px;
+    padding: 28px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.survey-box {
+    max-width: 600px;
+}
+
+.reservations-table {
+    border: 1px solid #e0e5eb;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 18px;
+}
+
+.table thead th {
+    background-color: #e7f1fa;
+}
+
+.table td, .table th {
+    padding: 13px;
+}
+
+.btn-primary {
+    background-color: #ee8423;
+    border-color: #ee8423;
+    color: #222;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: #f59a44;
+    border-color: #f59a44;
+    color: #222;
+}
+
+.form-control {
+    border-radius: 10px;
+}
+
+.form-label {
+    font-weight: bold;
+}
+
+.back-link {
+    margin-left: 15px;
+    color: #174f90;
+}
+
+.error-message {
+    color: #9c1f1f;
+    font-weight: bold;
+}
+
+.site-footer {
+    background-color: #174f90;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .hero { padding: 35px 15px; }
+    .reservations-box, .survey-box { padding: 18px; }
+    .back-link { display: inline-block; margin-top: 12px; }
+}
