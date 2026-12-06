@@ -75,31 +75,3 @@ This app is deployed on Render. To deploy your own version:
 
 ## Quick note
 The application is hosted on Render's free tier. If the site takes up to 60 seconds to load on the first visit, please wait—the server is just waking up from sleep mode.
-## Login and Registration
-
-- `models/user.js` stores the username, email, display name, and hashed password for each account.
-- `routes/index.js` contains the registration, login, and logout routes.
-- Passwords are hashed with `bcryptjs` before they are saved in MongoDB.
-- `express-session` manages login sessions and `connect-mongo` stores those sessions in MongoDB.
-- The navigation header displays Login and Register when the visitor is logged out. After login, it displays the user's name and Logout.
-- Set a long, private `SESSION_SECRET` value in the cloud service environment variables. Do not commit real secrets or `.env` files to GitHub.
-
-## Cloud Deployment
-
-### Main deployment — Render
-
-The Part 1 project is already configured for Render:
-
-- Website: https://tableup-kdic.onrender.com
-- GitHub repository: https://github.com/cltnotu/INFR3120-Fall26-Project
-- Build command: `npm install`
-- Start command: `npm start`
-
-Keep the existing Render Web Service and deploy the updated project from the same GitHub repository. Add or verify these environment variables in the Render dashboard:
-
-- `MONGODB_URI`
-- `SESSION_SECRET`
-- `NODE_ENV=production`
-- `GOOGLE_SERVICE_ACCOUNT_EMAIL`
-- `GOOGLE_PRIVATE_KEY`
-- `GOOGLE_CALENDAR_ID`
