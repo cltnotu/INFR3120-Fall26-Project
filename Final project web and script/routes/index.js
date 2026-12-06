@@ -85,5 +85,11 @@ router.post('/survey', async function(req, res, next) {
   }
 });
 
+router.get('/login', function(req, res, next) {
+  res.render('login', { title: 'Login', user: null });
+});
 
+router.get('/register', function(req, res, next) {
+  res.render('register', { title: 'Register', user: null });
+});
 module.exports = router;
