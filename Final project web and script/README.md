@@ -73,5 +73,10 @@ This app is deployed on Render. To deploy your own version:
 2. Set the Build Command to `npm install` and the Start Command to `npm start`.
 3. Add `MONGODB_URI`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`, and `GOOGLE_CALENDAR_ID` as Environment Variables in the Render dashboard.
 
+## Part 2 Updates
+- Added user authentication (Login/Register/Logout) using Express Session and bcryptjs.
+- Added protected routes so only logged-in users can delete reservations.
+- Deployed to Render and MongoDB Atlas.
+
 ## Quick note
 The application is hosted on Render's free tier. If the site takes up to 60 seconds to load on the first visit, please wait—the server is just waking up from sleep mode.
