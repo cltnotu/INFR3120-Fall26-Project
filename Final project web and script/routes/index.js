@@ -1,7 +1,9 @@
 // express and mongodb
 var express = require('express');
 var mongoose = require('mongoose');
+var bcrypt = require('bcryptjs');
 var Reservation = require('../models/reservation');
+var User = require('../models/user');
 var router = express.Router();
 const { isSlotFree, createBooking } = require('../services/calendar');
 
@@ -23,6 +25,151 @@ router.get('/', async function(req, res, next) {
       reservations: reservations,
       databaseReady: databaseReady
     });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// show the registration page
+router.get('/register', function(req, res) {
+  res.render('register', {
+    title: 'Register',
+    message: ''
+  });
+});
+
+// save a new user account
+router.post('/register', async function(req, res, next) {
+  var username = typeof req.body.username === 'string' ? req.body.username.trim().toLowerCase() : '';
+  var email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  var displayName = typeof req.body.displayName === 'string' ? req.body.displayName.trim() : '';
+  var password = typeof req.body.password === 'string' ? req.body.password : '';
+
+  if (!username || !/^\S+@\S+\.\S+$/.test(email) || !displayName || password.length < 8) {
+    return res.status(400).render('register', {
+      title: 'Register',
+      message: 'Please complete all fields. Password must be at least 8 characters.'
+    });
+  }
+
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).render('register', {
+      title: 'Register',
+      message: 'The database is currently unavailable. Please try again later.'
+    });
+  }
+
+  try {
+    var existingUser = await User.findOne({
+      $or: [{ username: username }, { email: email }]
+    });
+
+    if (existingUser) {
+      return res.status(409).render('register', {
+        title: 'Register',
+        message: 'That username or email is already registered.'
+      });
+    }
+
+    var hashedPassword = await bcrypt.hash(password, 10);
+
+    await User.create({
+      username: username,
+      email: email,
+      displayName: displayName,
+      password: hashedPassword
+    });
+
+    res.redirect('/login?registered=1');
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).render('register', {
+        title: 'Register',
+        message: 'That username or email is already registered.'
+      });
+    }
+    next(error);
+  }
+});
+
+// show the login page
+router.get('/login', function(req, res) {
+  var message = req.query.registered === '1' ? 'Registration successful. You can now log in.' : '';
+
+  res.render('login', {
+    title: 'Login',
+    message: message
+  });
+});
+
+// check the user's login details
+router.post('/login', async function(req, res, next) {
+  var username = typeof req.body.username === 'string' ? req.body.username.trim().toLowerCase() : '';
+  var password = typeof req.body.password === 'string' ? req.body.password : '';
+
+  if (!username || !password) {
+    return res.status(400).render('login', {
+      title: 'Login',
+      message: 'Please enter your username and password.'
+    });
+  }
+
+  try {
+    var user = await User.findOne({ username: username });
+
+    if (!user || !(await bcrypt.compare(password, user.password))) {
+      return res.status(401).render('login', {
+        title: 'Login',
+        message: 'Incorrect username or password.'
+      });
+    }
+
+    // create a new session after a successful login
+    req.session.regenerate(function(error) {
+      if (error) {
+        return next(error);
+      }
+
+      req.session.userId = user._id.toString();
+      req.session.displayName = user.displayName;
+
+      req.session.save(function(saveError) {
+        if (saveError) {
+          return next(saveError);
+        }
+        res.redirect('/');
+      });
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// log the user out
+router.post('/logout', function(req, res, next) {
+  req.session.destroy(function(error) {
+    if (error) {
+      return next(error);
+    }
+    res.clearCookie('tableup.sid');
+    res.redirect('/');
+  });
+});
+
+
+// cancel a reservation (logged-in users only)
+router.post('/reservation/delete/:id', async function(req, res, next) {
+  if (!req.session.userId) {
+    return res.redirect('/login');
+  }
+
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(404).render('error', { title: 'Not Found', message: 'Reservation not found.' });
+  }
+
+  try {
+    await Reservation.findByIdAndDelete(req.params.id);
+    res.redirect('/');
   } catch (error) {
     next(error);
   }
@@ -83,13 +230,5 @@ router.post('/survey', async function(req, res, next) {
       error: 'Could not connect to the calendar. Please try again later.'
     });
   }
-});
-
-router.get('/login', function(req, res, next) {
-  res.render('login', { title: 'Login', user: null });
-});
-
-router.get('/register', function(req, res, next) {
-  res.render('register', { title: 'Register', user: null });
 });
 module.exports = router;
