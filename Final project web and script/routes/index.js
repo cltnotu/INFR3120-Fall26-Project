@@ -148,7 +148,7 @@ router.post('/login', async function(req, res, next) {
 });
 
 // log the user out
-router.post('/logout', function(req, res, next) {
+router.get('/logout', function(req, res, next) {
   req.session.destroy(function(error) {
     if (error) {
       return next(error);
