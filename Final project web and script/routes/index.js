@@ -88,6 +88,7 @@ router.post('/register', async function(req, res, next) {
         message: 'That username or email is already registered.'
       });
     }
+    console.log("THE REAL REGISTER ERROR:", error);
     next(error);
   }
 });
@@ -231,4 +232,6 @@ router.post('/survey', async function(req, res, next) {
     });
   }
 });
+
+
 module.exports = router;

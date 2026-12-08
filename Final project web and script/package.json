@@ -6,7 +6,6 @@
     "start": "node ./bin/www"
   },
   "dependencies": {
-    "bcryptjs": "^3.0.3",
     "cookie-parser": "~1.4.7",
     "debug": "~2.6.9",
     "dotenv": "^16.4.5",
@@ -16,6 +15,9 @@
     "googleapis": "^190.0.0",
     "http-errors": "~2.0.0",
     "mongoose": "^8.24.0",
-    "morgan": "^1.12.1"
+    "morgan": "^1.12.1",
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^5.1.0",
+    "express-session": "^1.18.2"
   }
 }

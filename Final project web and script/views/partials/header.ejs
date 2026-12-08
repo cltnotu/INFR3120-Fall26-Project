@@ -15,12 +15,18 @@
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="/survey">Reserve</a></li>
-    
-                <!-- Login/Logout Logic -->
-                <% if (typeof user !== 'undefined' && user) { %>
-                <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+                <% if (currentUser) { %>
+                    <li class="nav-item">
+                        <span class="nav-link"><%= currentUser.displayName %></span>
+                    </li>
+                    <li class="nav-item">
+                        <form method="post" action="/logout" class="d-inline">
+                            <button type="submit" class="nav-link btn btn-link">Logout</button>
+                        </form>
+                    </li>
                 <% } else { %>
-                <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/register">Register</a></li>
                 <% } %>
             </ul>
         </div>

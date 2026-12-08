@@ -1,20 +1,28 @@
 <section class="page-section">
-    <div class="container">
-        <div class="survey-box mx-auto" style="max-width: 500px;">
-            <h2 class="text-center mb-4">Login</h2>
-            
-            <form action="/login" method="POST">
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email address</label>
-                    <input type="email" class="form-control" id="email" name="email" required>
-                </div>
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control" id="password" name="password" required>
-                </div>
-                <button type="submit" class="btn btn-primary w-100 mb-3">Login</button>
-                <p class="text-center">Don't have an account? <a href="/register">Register here</a></p>
-            </form>
-        </div>
+    <div class="survey-box">
+        <h1 class="text-center">Please Login</h1>
+        <p class="text-center">Login to your TableUp account.</p>
+
+        <% if (message && message.length > 0) { %>
+            <div class="alert alert-danger" role="alert"><%= message %></div>
+        <% } %>
+
+        <form method="post" action="/login" autocomplete="off">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" name="username"
+                       placeholder="Enter your username" id="username" required autofocus>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" name="password"
+                       placeholder="Enter your password" id="password" required>
+            </div>
+            <div class="d-flex justify-content-end gap-2">
+                <a href="/" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </div>
+        </form>
+        <p class="text-center mt-3 mb-0">Don't have an account? <a href="/register">Register here</a></p>
     </div>
 </section>
