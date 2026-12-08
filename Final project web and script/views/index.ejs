@@ -16,25 +16,36 @@
                         <tr>
                             <th>Number of Guests</th>
                             <th>Arrival Time</th>
-                            <% if (typeof currentUser !== 'undefined' && currentUser) { %><th>Actions</th><% } %>
+                            <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+                                <th>Actions</th>
+                            <% } %>
                         </tr>
                     </thead>
-                                        <tbody>
+                    <tbody>
                         <% if (!databaseReady) { %>
-                            <tr><td colspan="3" class="text-center">Reservations are currently unavailable.</td></tr>
+                            <tr>
+                                <td colspan="<%= (typeof currentUser !== 'undefined' && currentUser) ? '3' : '2' %>" class="text-center">
+                                    Reservations are currently unavailable.
+                                </td>
+                            </tr>
                         <% } else if (reservations.length === 0) { %>
-                            <tr><td colspan="3" class="text-center">No reservations yet.</td></tr>
+                            <tr>
+                                <td colspan="<%= (typeof currentUser !== 'undefined' && currentUser) ? '3' : '2' %>" class="text-center">
+                                    No reservations yet.
+                                </td>
+                            </tr>
                         <% } else { %>
                             <% reservations.forEach(function(reservation) { %>
                                 <tr>
                                     <td><%= reservation.groupSize %></td>
                                     <td><%= reservation.arrivalTime %></td>
+                                    
                                     <% if (typeof currentUser !== 'undefined' && currentUser) { %>
-                                    <td>
-                                        <form action="/reservation/delete/<%= reservation._id %>" method="POST" style="display:inline;">
-                                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to cancel this reservation?');">Cancel</button>
-                                        </form>
-                                    </td>
+                                        <td>
+                                            <form action="/reservation/delete/<%= reservation._id %>" method="POST" style="display:inline;">
+                                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to cancel this reservation?');">Cancel</button>
+                                            </form>
+                                        </td>
                                     <% } %>
                                 </tr>
                             <% }); %>
