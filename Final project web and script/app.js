@@ -27,6 +27,11 @@ app.use(session({
   resave: false,
   saveUninitialized: false
 }));
+// Make currentUser available to all EJS templates
+app.use(function(req, res, next) {
+    res.locals.currentUser = req.session.currentUser;
+    next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 // mongodb

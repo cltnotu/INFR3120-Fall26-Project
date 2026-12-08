@@ -132,12 +132,13 @@ router.post('/login', async function(req, res, next) {
       }
 
       req.session.userId = user._id.toString();
-      req.session.displayName = user.displayName;
+      req.session.currentUser = user;
 
       req.session.save(function(saveError) {
         if (saveError) {
           return next(saveError);
         }
+        console.log("LOGIN SUCCESSFUL FOR:", req.session.currentUser);
         res.redirect('/');
       });
     });
